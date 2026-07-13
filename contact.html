@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact CoreHub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>CoreHub</h2>
+  <div id="nav"></div>
+</nav>
+
+<section class="form-box">
+  <h2>Contact Us</h2>
+  <input id="name" placeholder="Your name">
+  <input id="email" placeholder="Your email">
+  <textarea id="message" placeholder="Your message"></textarea>
+  <button onclick="sendMessage()">Send</button>
+</section>
+
+<footer>
+  <p>© 2026 CoreHub </p>
+</footer>
+
+<script src="api.js"></script>
+<script src="main.js"></script>
+<script>
+function sendMessage(){
+  let name = document.getElementById('name').value.trim();
+  let email = document.getElementById('email').value.trim();
+  let message = document.getElementById('message').value.trim();
+/*
+trim() بتشيل المسافات الزياده في البدايه و النهايه 
+*/
+  if(name == '' || email == '' || message == ''){
+    alert('Please fill all fields');
+    return;
+  }
+
+  fetch(`${API_URL}/messages`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, message})
+  })
+  .then(res => res.json())
+  .then(() => {
+    alert('Message sent successfully ✅');
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('message').value = '';
+  })
+  .catch(err => {
+    console.log(err);
+    alert('Something went wrong. Please try again.');
+  });
+}
+</script>
+</body>
+</html>

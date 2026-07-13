@@ -1,0 +1,195 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "HP Victus 15",
+      "price": 47700,
+      "image": "images/hp-victus-15.png",
+      "desc": "Durable gaming laptop with Intel Core i5, RTX 3050, 8GB RAM, 512GB SSD. Great for gaming and study."
+    },
+    {
+      "id": 2,
+      "name": "Lenovo IdeaPad Gaming 3",
+      "price": 34300,
+      "image": "images/lenovo-ideapad-gaming-3.png",
+      "desc": "Gaming laptop with Intel Core i7, RTX 3050, 16GB RAM, 512GB SSD. Smooth performance for modern games."
+    },
+    {
+      "id": 3,
+      "name": "Dell Inspiron 15",
+      "price": 25999,
+      "image": "images/dell-inspiron-15.png",
+      "desc": "Reliable laptop with Intel Core i5, 8GB RAM, 512GB SSD, and FHD display. Perfect for work and study."
+    },
+    {
+      "id": 4,
+      "name": "ASUS TUF Gaming F15",
+      "price": 53000,
+      "image": "images/asus-tuf-gaming-f15.png",
+      "desc": "Durable gaming laptop with Intel Core i7, RTX 4060, 16GB RAM, 1TB SSD. Built for serious gaming."
+    },
+    {
+      "id": 5,
+      "name": "MacBook Air M1",
+      "price": 26900,
+      "image": "images/macbook-air-m1.png",
+      "desc": "Lightweight Apple laptop with M1 chip, 8GB RAM, 512GB SSD, and Retina display. Fast and portable."
+    },
+    {
+      "id": 6,
+      "name": "Acer Aspire 7",
+      "price": 28899,
+      "image": "images/acer-aspire-7.png",
+      "desc": "Powerful laptop with Intel Core i5, RTX 2050, 8GB RAM, 512GB SSD. Suitable for gaming and editing."
+    },
+    {
+      "id": 7,
+      "name": "Gaming Mouse",
+      "price": 1325,
+      "image": "images/gaming-mouse.png",
+      "desc": "RGB gaming mouse with high DPI sensor and fast response time. Lightweight, accurate, and comfortable."
+    },
+    {
+      "id": 8,
+      "name": "Mechanical Keyboard",
+      "price": 1499,
+      "image": "images/mechanical-keyboard.png",
+      "desc": "Mechanical gaming keyboard with RGB lighting and blue switches. Designed for fast typing and gaming."
+    },
+    {
+      "id": 9,
+      "name": "Gaming Headset",
+      "price": 7999,
+      "image": "images/gaming-headset.png",
+      "desc": "Gaming headset with 7.1 surround sound, soft ear pads, and detachable microphone. Clear sound for every match."
+    },
+    {
+      "id": 10,
+      "name": "Gaming Controller",
+      "price": 939,
+      "image": "images/gaming-controller.png",
+      "desc": "Wireless gaming controller with ergonomic grip and responsive buttons. Great for PC and console gaming."
+    },
+    {
+      "id": 11,
+      "name": "Webcam",
+      "price": 14500,
+      "image": "images/webcam.png",
+      "desc": "Ultra HD 4K webcam with sharp image quality and premium video clarity. Ideal for streaming and meetings."
+    },
+    {
+      "id": 12,
+      "name": "Gaming Chair",
+      "price": 11599,
+      "image": "images/gaming-chair.png",
+      "desc": "Ergonomic gaming chair with adjustable armrests, soft cushioning, and strong back support. Built for long sessions."
+    },
+    {
+      "id": 13,
+      "name": "Laptop Stand",
+      "price": 1050,
+      "image": "images/laptop-stand.png",
+      "desc": "Adjustable laptop cooling stand with RGB fans and USB power. Supports laptops up to 17 inches."
+    },
+    {
+      "id": 14,
+      "name": "USB-C Hub",
+      "price": 1125,
+      "image": "images/usb-c-hub.png",
+      "desc": "Multifunction USB-C hub with USB 3.0 ports and HDMI output. Easy expansion for laptops and tablets."
+    },
+    {
+      "id": 15,
+      "name": "External SSD",
+      "price": 24350,
+      "image": "images/external-ssd.png",
+      "desc": "Portable external SSD with 4TB storage and fast USB-C connection. Great for backup and large files."
+    },
+    {
+      "id": 16,
+      "name": "ASUS ROG Thor 1200W Platinum III Power Supply",
+      "price": 22000,
+      "image": "images/asus-rog-thor-power-supply.png",
+      "desc": "Premium 1200W modular power supply with Platinum efficiency and strong cooling. Built for high-performance gaming PCs."
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "email": "kerolos@gmail.com",
+      "password": "225588"
+    },
+    {
+      "id": 2,
+      "email": "ehab@gmail.com",
+      "password": "112233"
+    },
+    {
+      "id": 3,
+      "email": "yasser@gmail.com",
+      "password": "445566"
+    },
+    {
+      "id": 4,
+      "email": "kero@gmail.com",
+      "password": "778899"
+    },
+    {
+      "email": "hazem@gmail.com",
+      "password": "778844",
+      "createdAt": "2026-05-20T11:06:55.578Z",
+      "id": 5
+    }
+  ],
+  "orders": [
+    {
+      "userId": 1,
+      "userEmail": "kerolos@gmail.com",
+      "items": [
+        {
+          "productId": 3,
+          "name": "Dell Inspiron 15",
+          "price": 25999,
+          "qty": 1,
+          "subtotal": 25999
+        },
+        {
+          "productId": 4,
+          "name": "ASUS TUF Gaming F15",
+          "price": 53000,
+          "qty": 1,
+          "subtotal": 53000
+        }
+      ],
+      "total": 78999,
+      "status": "pending",
+      "createdAt": "2026-05-20T11:05:41.197Z",
+      "id": 1
+    },
+    {
+      "userId": 1,
+      "userEmail": "kerolos@gmail.com",
+      "items": [
+        {
+          "productId": 7,
+          "name": "Gaming Mouse",
+          "price": 1325,
+          "qty": 2,
+          "subtotal": 2650
+        },
+        {
+          "productId": 8,
+          "name": "Mechanical Keyboard",
+          "price": 1499,
+          "qty": 3,
+          "subtotal": 4497
+        }
+      ],
+      "total": 7147,
+      "status": "pending",
+      "createdAt": "2026-05-20T14:15:18.847Z",
+      "id": 2
+    }
+  ],
+  "messages": []
+}
