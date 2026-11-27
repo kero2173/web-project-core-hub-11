@@ -28,45 +28,5 @@ function submitForm(){
   isLogin ? login(email, password) : register(email, password);
 }
 
-function login(email, password){
-  fetch(`${API_URL}/users?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`)
-    .then(res => res.json())
-    .then(users => {
-      if(users.length === 0){
-        alert("Invalid login ❌");
-        return;
-      }
-      setCurrentUser(users[0]);
-      window.location.href = "index.html";
-    })
-    .catch(err => {
-      console.log(err);
-      alert(backendErrorMessage());
-    });
-}
-
-function register(email, password){
-  fetch(`${API_URL}/users?email=${encodeURIComponent(email)}`)
-    .then(res => res.json())
-    .then(users => {
-      if(users.length > 0){
-        alert("User already exists ❌");
-        return null;
-      }
-      return fetch(`${API_URL}/users`, {
-        method: "POST",
-        headers: { "Content-Type":"application/json" },
-        body: JSON.stringify({ email, password, createdAt: new Date().toISOString() })
-      });
-    })
-    .then(res => res ? res.json() : null)
-    .then(user => {
-      if(!user) return;
-      alert("Registered successfully ✅ Login now");
-      if(!isLogin) toggle();
-    })
-    .catch(err => {
-      console.log(err);
-      alert(backendErrorMessage());
-    });
-}
+async function login(email,password){try{const res=await fetch('/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});const data=await res.json();if(!res.ok)throw Error(data.error);setCurrentUser(data);location.href='index.html'}catch(e){alert(e.message)}}
+async function register(email,password){try{const res=await fetch('/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});const data=await res.json();if(!res.ok)throw Error(data.error);alert('Registered successfully. Login now');if(!isLogin)toggle()}catch(e){alert(e.message)}}
