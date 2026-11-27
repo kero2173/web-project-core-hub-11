@@ -3,7 +3,7 @@ let productsData = [];
 
 if(requireLogin()){
   fetch(`${API_URL}/products`)
-    .then(res => res.json())
+    .then(res => { if(!res.ok) throw Error("Request failed"); return res.json(); })
     .then(data => {
       productsData = data;
       displayCart();
@@ -98,7 +98,7 @@ function checkout(){
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(order)
   })
-  .then(res => res.json())
+  .then(res => { if(!res.ok) throw Error("Request failed"); return res.json(); })
   .then(() => {
     alert("Order placed successfully ✅");
     cart = [];
