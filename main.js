@@ -36,7 +36,8 @@ function renderNav(){
 }
 
 
-function logout(){
+async function logout(){
+  await fetch("/auth/logout",{method:"POST"}).catch(()=>{});
   clearCurrentUser();
   location.href = "index.html";
 }
