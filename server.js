@@ -1,0 +1,23 @@
+const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
+const products=JSON.parse(fs.readFileSync('db.json','utf8')).products;
+const users=new Map(),sessions=new Map(),orders=[],messages=[];
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.gif':'image/gif','.avif':'image/avif','.ico':'image/x-icon'};
+const files=new Set(['index.html','auth.html','shop.html','cart.html','orders.html','contact.html','api.js','auth.js','main.js','shop.js','cart.js','orders.js','style.css']);
+function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data))}
+async function body(req){let s='';for await(const b of req){s+=b;if(s.length>32768)throw Error('Too large')}return JSON.parse(s)}
+function hash(p,s){return crypto.scryptSync(p,s,64).toString('hex')}
+const server=http.createServer(async(req,res)=>{try{
+const u=new URL(req.url,'http://localhost'),p=decodeURIComponent(u.pathname),method=req.method;
+const token=(req.headers.cookie||'').match(/(?:^|; )corehub=([a-f0-9]+)/)?.[1],session=sessions.get(token),user=session&&session.expires>Date.now()?session.user:null;
+if(method==='POST'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host)return json(res,403,{error:'Forbidden'});
+if(p==='/products'&&method==='GET')return json(res,200,products);
+if(p==='/auth/register'&&method==='POST'){const {email,password}=await body(req);if(typeof email!=='string'||email.length>254||!/^\S+@\S+\.\S+$/.test(email)||typeof password!=='string'||password.length<6||password.length>128)return json(res,400,{error:'Invalid credentials'});if(users.has(email))return json(res,409,{error:'User already exists'});if(users.size>=1000)return json(res,503,{error:'Demo capacity reached'});const salt=crypto.randomBytes(16).toString('hex');users.set(email,{id:crypto.randomUUID(),email,salt,hash:hash(password,salt)});return json(res,201,{ok:true})}
+if(p==='/auth/login'&&method==='POST'){const {email,password}=await body(req);const v=users.get(email);if(!v||typeof password!=='string'||password.length>128||!crypto.timingSafeEqual(Buffer.from(v.hash,'hex'),Buffer.from(hash(password,v.salt),'hex')))return json(res,401,{error:'Invalid login'});const t=crypto.randomBytes(32).toString('hex');sessions.set(t,{user:{id:v.id,email:v.email},expires:Date.now()+86400000});res.setHeader('Set-Cookie','corehub='+t+'; HttpOnly; SameSite=Lax; Path=/; Max-Age=86400'+(process.env.RENDER?'; Secure':''));return json(res,200,{id:v.id,email:v.email})}
+if(p==='/auth/logout'&&method==='POST'){sessions.delete(token);res.setHeader('Set-Cookie','corehub=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0');return json(res,200,{ok:true})}
+if(p==='/orders'){if(!user)return json(res,401,{error:'Login required'});if(method==='GET')return json(res,200,orders.filter(o=>o.userId===user.id).reverse());if(method==='POST'){const b=await body(req);if(!Array.isArray(b.items)||!b.items.length||b.items.length>100)return json(res,400,{error:'Invalid cart'});const items=b.items.map(i=>{const v=products.find(x=>String(x.id)===String(i.productId));if(!v||!Number.isInteger(i.qty)||i.qty<1||i.qty>100)throw Error('Invalid cart');return {productId:v.id,name:v.name,price:v.price,qty:i.qty,subtotal:v.price*i.qty}});const o={id:crypto.randomUUID(),userId:user.id,userEmail:user.email,items,total:items.reduce((s,i)=>s+i.subtotal,0),status:'pending',createdAt:new Date().toISOString()};orders.push(o);return json(res,201,o)}}
+if(p==='/messages'&&method==='POST'){const b=await body(req);if(!['name','email','message'].every(k=>typeof b[k]==='string'&&b[k].trim()&&b[k].length<4000))return json(res,400,{error:'Invalid message'});if(messages.length>=1000)return json(res,503,{error:'Demo capacity reached'});messages.push(b);return json(res,201,{ok:true})}
+let file=p==='/'?'index.html':p.slice(1);
+if(method==='GET'&&(files.has(file)||(/^images\/[\w .()/-]+$/.test(file)&&!file.split('/').includes('..')))){const ext=path.extname(file).toLowerCase();if(!mime[ext]||!fs.existsSync(file)||!fs.statSync(file).isFile())return json(res,404,{error:'Not found'});res.writeHead(200,{'Content-Type':mime[ext],'X-Content-Type-Options':'nosniff'});return fs.createReadStream(file).pipe(res)}
+return json(res,404,{error:'Not found'});
+}catch(e){if(!res.headersSent)json(res,400,{error:'Request failed'});else res.end()}});
+server.listen(Number(process.env.PORT)||3000,'0.0.0.0');
