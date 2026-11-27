@@ -1,0 +1,23 @@
+{
+  "installCommand": "npm install --package-lock=false",
+  "buildCommand": "mkdir -p public && cp *.html style.css api.js auth.js main.js shop.js cart.js orders.js public/ && cp -r images public/",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/products",
+      "destination": "/api/backend?route=products"
+    },
+    {
+      "source": "/auth/:action",
+      "destination": "/api/backend?route=auth/:action"
+    },
+    {
+      "source": "/orders",
+      "destination": "/api/backend?route=orders"
+    },
+    {
+      "source": "/messages",
+      "destination": "/api/backend?route=messages"
+    }
+  ]
+}
