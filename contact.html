@@ -45,7 +45,7 @@ trim() بتشيل المسافات الزياده في البدايه و الن�
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, email, message})
   })
-  .then(res => res.json())
+  .then(res => { if(!res.ok) throw Error("Request failed"); return res.json(); })
   .then(() => {
     alert('Message sent successfully ✅');
     document.getElementById('name').value = '';
