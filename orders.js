@@ -1,7 +1,7 @@
 if(requireLogin()){
   const user = getCurrentUser();
   fetch(`${API_URL}/orders?userEmail=${encodeURIComponent(user.email)}&_sort=createdAt&_order=desc`)
-    .then(res => res.json())
+    .then(res => { if(!res.ok) throw Error("Request failed"); return res.json(); })
     .then(displayOrders)
     .catch(err => {
       console.log(err);
